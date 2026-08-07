@@ -36,9 +36,34 @@
       "Bash(sqlite3 *)",
       "Bash(bunx biome:*)"
     ],
+    "deny": [
+      "NotebookEdit",
+      "CronCreate",
+      "EnterPlanMode",
+      "ExitPlanMode",
+      "CronList",
+      "CronDelete",
+      "RemoteTrigger"
+    ],
     "defaultMode": "auto"
   },
+  "model": "sonnet",
+  "disableClaudeAiConnectors": true,
+  "disableBundledSkills": true,
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f Package.swift ] && { swift build && swift test || exit 2; } || exit 0",
+            "if": "Bash(git commit*)",
+            "statusMessage": "Building and testing Swift package before commit..."
+          }
+        ]
+      }
+    ],
     "PostToolUseFailure": [
       {
         "matcher": "Read|Write|Edit|Bash",
@@ -51,22 +76,31 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "head"
+  },
+  "disableArtifact": true,
+  "enableWorkflows": true,
   "statusLine": {
     "type": "command",
     "command": "/Users/adam/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": true,
-    "swiftui-expert@swiftui-expert-skill": true,
-    "swift-concurrency@swift-concurrency-agent-skill": true,
+    "swift-lsp@claude-plugins-official": false,
+    "swiftui-expert@swiftui-expert-skill": false,
+    "swift-concurrency@swift-concurrency-agent-skill": false,
     "frontend-design@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
-    "impeccable@impeccable": true,
+    "impeccable@impeccable": false,
     "code-review@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "crit@crit": true
+    "code-simplifier@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "crit@crit": false,
+    "andrej-karpathy-skills@karpathy-skills": false,
+    "clangd-lsp@claude-plugins-official": false,
+    "claude-md-management@claude-plugins-official": false,
+    "mattpocock-skills@mattpocock": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -86,13 +120,28 @@
         "source": "github",
         "repo": "obra/superpowers-marketplace"
       }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
     }
   },
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "advisorModel": "opus",
+  "askUserQuestionTimeout": "5m",
+  "tui": "fullscreen",
+  "theme": "auto",
   "editorMode": "vim",
-  "remoteControlAtStartup": false,
   "agentPushNotifEnabled": false,
+  "skipAutoPermissionPrompt": true,
   "voiceEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "remoteControlAtStartup": true
 }
