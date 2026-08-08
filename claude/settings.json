@@ -100,7 +100,7 @@
     "andrej-karpathy-skills@karpathy-skills": false,
     "clangd-lsp@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": false,
-    "mattpocock-skills@mattpocock": true
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -140,8 +140,9 @@
   "tui": "fullscreen",
   "theme": "auto",
   "editorMode": "vim",
+  "verbose": false,
+  "remoteControlAtStartup": true,
   "agentPushNotifEnabled": false,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true,
-  "remoteControlAtStartup": true
+  "voiceEnabled": true
 }

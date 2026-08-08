@@ -10,6 +10,7 @@ run = """
 mise run dotfiles:link:base
 mise run dotfiles:link:tools
 mise run dotfiles:link:bin
+mise run dotfiles:link:claude
 echo "✓ All dotfiles installed"
 """
 
@@ -41,6 +42,17 @@ ln -sf "$DOTFILES/config/nvim" "$HOME/.config/nvim"
 echo "✓ nvim config linked"
 """
 
+[tasks."dotfiles:link:claude"]
+description = 'Symlink Claude Code config (CLAUDE.md, settings.json, statusline.sh)'
+run = """
+#!/bin/sh
+mkdir -p "$HOME/.claude"
+ln -sf "$DOTFILES/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+ln -sf "$DOTFILES/claude/settings.json" "$HOME/.claude/settings.json"
+ln -sf "$DOTFILES/claude/statusline.sh" "$HOME/.claude/statusline.sh"
+echo "✓ Claude config linked"
+"""
+
 [tasks."dotfiles:link:bin"]
 description = 'Symlink bin scripts'
 run = """
@@ -58,5 +70,6 @@ run = """
 #!/bin/sh
 rm -f "$HOME/.zshrc" "$HOME/.gitconfig" "$HOME/.tmux.conf" "$HOME/.vimrc.bundles"
 rm -f "$HOME/.config/mise/config.toml" "$HOME/.config/ghostty/config"
+rm -f "$HOME/.claude/CLAUDE.md" "$HOME/.claude/settings.json" "$HOME/.claude/statusline.sh"
 echo "✓ Dotfile symlinks removed"
 """
