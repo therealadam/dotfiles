@@ -17,6 +17,9 @@ session_id=$(echo "$input" | jq -r '.session_id // ""')
 model_name=$(echo "$input" | jq -r '.model.display_name // ""')
 effort_level=$(echo "$input" | jq -r '.effort.level // ""')
 
+# Extract context window usage
+ctx_used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // ""')
+
 # Change to the working directory
 cd "$cwd" 2>/dev/null || cd ~ 2>/dev/null
 
@@ -74,28 +77,23 @@ if [ -n "$session_id" ]; then
     fi
 fi
 
-# Build model info: abbreviate model family to 2 letters, effort in brackets
+# Build model info: full model name, effort in brackets
 if [ -n "$model_name" ]; then
-    model_abbrev=$(echo "$model_name" | cut -c1-2)
-    model_abbrev="$(echo "${model_abbrev:0:1}" | tr '[:lower:]' '[:upper:]')$(echo "${model_abbrev:1:1}" | tr '[:upper:]' '[:lower:]')"
-
-    case "$effort_level" in
-        low) effort_abbrev="lo" ;;
-        medium) effort_abbrev="med" ;;
-        high) effort_abbrev="hi" ;;
-        xhigh) effort_abbrev="xhi" ;;
-        max) effort_abbrev="max" ;;
-        *) effort_abbrev="" ;;
-    esac
-
-    if [ -n "$effort_abbrev" ]; then
-        model_info=" ${model_abbrev}[${effort_abbrev}]"
+    if [ -n "$effort_level" ]; then
+        model_info=" ${model_name}[${effort_level}]"
     else
-        model_info=" ${model_abbrev}"
+        model_info=" ${model_name}"
     fi
 else
     model_info=""
 fi
 
+# Build context window usage info
+if [ -n "$ctx_used_pct" ]; then
+    ctx_info=" ctx:${ctx_used_pct}%"
+else
+    ctx_info=""
+fi
+
 # Output the status line
-printf "🍔%s %s%s%s%s" "$model_info" "$git_info" "$token_info" "$totals_info" "$cost_info"
+printf "🍔%s %s%s%s%s%s" "$model_info" "$git_info" "$token_info" "$totals_info" "$cost_info" "$ctx_info"
