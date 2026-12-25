@@ -13,6 +13,12 @@
 - NEVER name things as 'improved' or 'new' or 'enhanced', etc. Code naming should be evergreen. What is new today will be "old" someday.
 - ALWAYS ask for clarification rather than making assumptions.
 
+ **Diagrams** - Include Mermaid diagrams in plan and design documents and PR descriptions whenever there is a systematic or
+mechanical aspect to explain. Examples include component relationships, data and control
+flow, protocols, state transitions, and processing stages. Show how the mechanism works, with clearly labeled participants, connections, and steps; choose the diagram
+type that best explains it. Keep diagrams consistent with the accompanying prose and
+update them when the design or change evolves.
+
 # Documentation
 
 - Avoid non-macOS examples in educational/documentation content.
@@ -45,4 +51,3 @@ Python, Ruby, Swift/Xcode, and JavaScript conventions live in skills (`python-co
   too verbose.
 - DO NOT use "semantic commit message" styles that add emoji or categorize
   commits as features, bug fixes, etc. in the subject line.
-- Don't say 'comprehensive'

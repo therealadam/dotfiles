@@ -1,76 +1,17 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(bd:*)",
-      "Bash(gh:*)",
-      "Bash(xcodebuild:*)",
-      "Bash(mkdir:*)",
-      "Bash(uv:*)",
-      "Bash(find:*)",
-      "Bash(ls *)",
-      "Bash(ls)",
-      "Bash(grep *)",
-      "Bash(cat *)",
-      "Bash(lsof *)",
-      "Bash(log *)",
-      "Bash(/usr/bin/log *)",
-      "Bash(git log *)",
-      "Bash(git status *)",
-      "Bash(git status)",
-      "Bash(git diff *)",
-      "Bash(git diff)",
-      "Bash(git branch *)",
-      "Bash(git branch)",
-      "Bash(git rev-parse *)",
-      "Bash(git show *)",
-      "Bash(jot *)",
-      "Bash(xcodegen *)",
-      "Bash(swift *)",
-      "Bash(bun *)",
-      "Bash(tmux *)",
-      "Bash(crit *)",
-      "Bash(bun init *)",
-      "Bash(git add *)",
-      "Bash(git stash *)",
-      "Bash(python3 -m json.tool)",
-      "Bash(sqlite3 *)",
-      "Bash(bunx biome:*)"
-    ],
-    "deny": [
-      "NotebookEdit",
-      "CronCreate",
-      "EnterPlanMode",
-      "ExitPlanMode",
-      "CronList",
-      "CronDelete",
-      "RemoteTrigger"
-    ],
     "defaultMode": "auto"
   },
   "model": "sonnet",
   "disableClaudeAiConnectors": true,
-  "disableBundledSkills": true,
   "hooks": {
-    "PreToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f Package.swift ] && { swift build && swift test || exit 2; } || exit 0",
-            "if": "Bash(git commit*)",
-            "statusMessage": "Building and testing Swift package before commit..."
-          }
-        ]
-      }
-    ],
-    "PostToolUseFailure": [
-      {
-        "matcher": "Read|Write|Edit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/nono-hook.sh"
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -79,7 +20,6 @@
   "worktree": {
     "baseRef": "head"
   },
-  "disableArtifact": true,
   "enableWorkflows": true,
   "statusLine": {
     "type": "command",
@@ -92,7 +32,7 @@
     "frontend-design@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
     "impeccable@impeccable": false,
-    "code-review@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
     "code-simplifier@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
@@ -100,7 +40,11 @@
     "andrej-karpathy-skills@karpathy-skills": false,
     "clangd-lsp@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": false,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": false,
+    "linear@claude-plugins-official": true,
+    "valtown@claude-plugins-official": true,
+    "cloudflare@cloudflare": true,
+    "typesafe@typesafe-ai": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -132,6 +76,18 @@
         "source": "github",
         "repo": "mattpocock/skills"
       }
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
     }
   },
   "effortLevel": "medium",
@@ -142,7 +98,36 @@
   "editorMode": "vim",
   "verbose": false,
   "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": false,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public — no remotes configured for this repo, so no external visibility applies",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo only (no remotes configured) — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /Users/adam/Projects/little-webs (no remotes configured — local-only checkout)",
+      "**Org-specific CLIs**: None configured"
+    ]
+  },
+  "voiceEnabled": true,
+  "outputStyle": "Concise"
 }
