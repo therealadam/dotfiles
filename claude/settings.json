@@ -26,57 +26,11 @@
     "command": "/Users/adam/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": false,
-    "swiftui-expert@swiftui-expert-skill": false,
-    "swift-concurrency@swift-concurrency-agent-skill": false,
-    "frontend-design@claude-plugins-official": false,
-    "superpowers@claude-plugins-official": false,
-    "impeccable@impeccable": false,
-    "code-review@claude-plugins-official": false,
-    "code-simplifier@claude-plugins-official": false,
-    "feature-dev@claude-plugins-official": false,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "crit@crit": false,
-    "andrej-karpathy-skills@karpathy-skills": false,
-    "clangd-lsp@claude-plugins-official": false,
-    "claude-md-management@claude-plugins-official": false,
-    "mattpocock-skills@claude-plugins-official": false,
-    "linear@claude-plugins-official": true,
-    "valtown@claude-plugins-official": true,
     "cloudflare@cloudflare": true,
-    "typesafe@typesafe-ai": true
+    "typesafe@typesafe-ai": true,
+    "productivity@synced": false
   },
   "extraKnownMarketplaces": {
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable"
-      }
-    },
-    "crit": {
-      "source": {
-        "source": "github",
-        "repo": "tomasz-tomczyk/crit"
-      }
-    },
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
-      }
-    },
-    "karpathy-skills": {
-      "source": {
-        "source": "github",
-        "repo": "forrestchang/andrej-karpathy-skills"
-      }
-    },
-    "mattpocock": {
-      "source": {
-        "source": "github",
-        "repo": "mattpocock/skills"
-      }
-    },
     "cloudflare": {
       "source": {
         "source": "github",
@@ -90,6 +44,7 @@
       }
     }
   },
+  "outputStyle": "Concise",
   "effortLevel": "medium",
   "advisorModel": "opus",
   "askUserQuestionTimeout": "5m",
@@ -128,6 +83,5 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
-  "voiceEnabled": true,
-  "outputStyle": "Concise"
+  "voiceEnabled": true
 }

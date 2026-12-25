@@ -43,10 +43,13 @@ echo "✓ nvim config linked"
 """
 
 [tasks."dotfiles:link:claude"]
-description = 'Symlink Claude Code config (CLAUDE.md, settings.json, statusline.sh)'
+description = 'Symlink Claude Code config (CLAUDE.md, settings.json, statusline.sh, skills)'
 run = """
 #!/bin/sh
-mkdir -p "$HOME/.claude"
+mkdir -p "$HOME/.claude/skills"
+for skill in "$DOTFILES/claude/skills/"*; do
+  ln -sfn "$skill" "$HOME/.claude/skills/$(basename "$skill")"
+done
 ln -sf "$DOTFILES/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 ln -sf "$DOTFILES/claude/settings.json" "$HOME/.claude/settings.json"
 ln -sf "$DOTFILES/claude/statusline.sh" "$HOME/.claude/statusline.sh"
@@ -71,5 +74,8 @@ run = """
 rm -f "$HOME/.zshrc" "$HOME/.gitconfig" "$HOME/.tmux.conf" "$HOME/.vimrc.bundles"
 rm -f "$HOME/.config/mise/config.toml" "$HOME/.config/ghostty/config"
 rm -f "$HOME/.claude/CLAUDE.md" "$HOME/.claude/settings.json" "$HOME/.claude/statusline.sh"
+for skill in "$DOTFILES/claude/skills/"*; do
+  rm -f "$HOME/.claude/skills/$(basename "$skill")"
+done
 echo "✓ Dotfile symlinks removed"
 """
