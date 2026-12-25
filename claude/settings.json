@@ -26,7 +26,7 @@
     "command": "/Users/adam/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "cloudflare@cloudflare": true,
+    "cloudflare@cloudflare": false,
     "typesafe@typesafe-ai": true,
     "productivity@synced": false
   },
@@ -82,5 +82,8 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "skillOverrides": {
+    "socratic-tutor": "off"
+  }
 }
