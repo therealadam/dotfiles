@@ -38,3 +38,6 @@
   enabled = 1
 [init]
 	defaultBranch = main
+[credential "https://ampcode.com/"]
+	helper = 
+	helper = !amp git-credential-helper

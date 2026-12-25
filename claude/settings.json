@@ -46,7 +46,6 @@
   },
   "outputStyle": "Concise",
   "effortLevel": "medium",
-  "advisorModel": "opus",
   "askUserQuestionTimeout": "5m",
   "tui": "fullscreen",
   "theme": "auto",
