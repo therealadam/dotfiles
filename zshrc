@@ -12,6 +12,7 @@ export EDITOR=nvim
 
 # Minimal aliases
 alias vi="nvim"
+alias vim="nvim"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 alias reload="source ~/.zshrc"
 function g { if [ $# -eq 0 ]; then git status; else git "$@"; fi }

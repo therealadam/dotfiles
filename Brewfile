@@ -19,6 +19,11 @@ cask "raycast"
 # Dev tools
 brew "cloc"
 brew "ripgrep"
+brew "neovim"
+brew "fd"
+brew "fzf"
+brew "lazygit"
+brew "tree-sitter-cli"
 brew "mise"
 
 # Terminals & Editors
@@ -35,6 +40,7 @@ cask "discord"
 
 # Fonts
 cask "font-jetbrains-mono"
+cask "font-jetbrains-mono-nerd-font"
 cask "font-victor-mono"
 cask "font-inconsolata"
 cask "font-fira-code"
